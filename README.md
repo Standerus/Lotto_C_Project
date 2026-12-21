@@ -1,16 +1,36 @@
 # Lotto C Project
 
-A simple console-based lottery programme written in C.  
-Generates random lottery numbers and checks them against user input. Developed in Embarcadero Dev++.
+A console-based lottery programme written in C. It generates a main Lotto draw and two Lotto Plus draws, takes the user's numbers, and shows the prize won in each draw. Originally developed in Embarcadero Dev-C++.
 
 ## Features
 
-- Generates a set of random lottery numbers.
-- Allows user to input their own numbers or have them generated.
-- Compares user numbers against the winning numbers.
-- Displays how many numbers the user matched.
+- Generates a main draw and two Lotto Plus draws, each with six numbers and a bonus number from 1 to 47 (the Irish Lotto range).
+- Lets the user enter six numbers or have them chosen by quick pick.
+- Validates input: rejects non-numeric entries, numbers outside 1–47 and repeated numbers.
+- Checks each draw for matches, including the bonus number, and shows the prize tier.
+- Lets the user check as many sets of numbers as they like against the same draws.
+
+## Programme Structure
+
+The code is split into small functions:
+
+- `fillUnique()` — fills an array with random numbers that do not repeat (used for every draw and for quick pick).
+- `isInArray()` — checks whether a number is already in an array.
+- `getUserNumbers()` — reads and validates the user's six numbers.
+- `checkDraw()` — counts matches against one draw and prints the prize.
+- `askYesNo()` and `clearInput()` — handle Y/N questions and clear leftover input.
+
+The random number generator is seeded with the current time, so each run produces different draws.
 
 ## How to Compile
 
-Make sure you have a C compiler installed (e.g. Dev-C++, g++, or Visual Studio with C++ tools).  
-Open a terminal in the project folder and run.
+You need a C compiler, such as gcc or Dev-C++.
+
+Open a terminal in the project folder and run:
+
+```bash
+gcc lotto.c -o lotto
+./lotto
+```
+
+On Windows, run `lotto.exe` instead of `./lotto`.
